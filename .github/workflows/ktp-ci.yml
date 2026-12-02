@@ -162,6 +162,10 @@ jobs:
 
       - name: Build
         working-directory: KTPAMXX/obj-linux
+        # This build only proves KTPAMXX compiles against the SDK and is never shipped, so
+        # the shallow checkout is fine; KTPAMXX stamps its build number "shallow" instead of refusing.
+        env:
+          KTPAMXX_ALLOW_SHALLOW: '1'
         run: ambuild
 
       - name: Verify artifacts
