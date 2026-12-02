@@ -2,7 +2,7 @@
 
 **Version 1.0.1** | Modified Half-Life 1 SDK headers with `pfnClientCvarChanged` callback
 
-A fork of the [Half-Life 1 SDK](https://github.com/ValveSoftware/halflife) that adds a single callback to `NEW_DLL_FUNCTIONS`, enabling real-time client cvar change detection. Used as a build-time dependency by [KTPAMXX](https://github.com/afraznein/KTPAMXX) and [KTP-ReHLDS](https://github.com/afraznein/KTPReHLDS).
+A fork of the [Half-Life 1 SDK](https://github.com/ValveSoftware/halflife) that adds a single callback to `NEW_DLL_FUNCTIONS`, delivering every client cvar-query response to the game DLL. Used as a build-time dependency by [KTPAMXX](https://github.com/afraznein/KTPAMXX). [KTP-ReHLDS](https://github.com/afraznein/KTP-ReHLDS) implements the callback against its own copy of `eiface.h`.
 
 Part of the [KTP Competitive Infrastructure](https://github.com/afraznein).
 
@@ -18,7 +18,7 @@ One callback added to `engine/eiface.h` in the `NEW_DLL_FUNCTIONS` struct:
 void (*pfnClientCvarChanged)(const edict_t *pEnt, const char *cvarName, const char *value);
 ```
 
-This enables KTP-ReHLDS to notify KTPAMXX (running as a ReHLDS extension) when clients respond to cvar queries. KTPAMXX fires the `client_cvar_changed` forward to plugins like KTPCvarChecker for real-time anti-cheat enforcement.
+This enables KTP-ReHLDS to notify KTPAMXX (running as a ReHLDS extension) when clients respond to cvar queries. KTPAMXX fires the `client_cvar_changed` forward to plugins like KTPCvarChecker for anti-cheat enforcement.
 
 **Key difference from existing `pfnCvarValue2`:** `pfnCvarValue2` is delivered only to the caller that issued a `query_client_cvar`. `pfnClientCvarChanged` fires for **every** cvar-query response the engine receives, including responses to queries the engine issued itself — so a consumer sees results without owning the query.
 
@@ -54,7 +54,7 @@ This is a **header-only SDK** — no compilation needed. Include it as a build d
 # Clone alongside KTP projects
 git clone https://github.com/afraznein/KTPHLSDK.git KTPhlsdk
 
-# KTPAMXX and KTP-ReHLDS auto-detect it in the sibling directory
+# KTPAMXX's build_linux.sh auto-detects it in the sibling directory
 ```
 
 ---
@@ -62,9 +62,9 @@ git clone https://github.com/afraznein/KTPHLSDK.git KTPhlsdk
 ## Related Projects
 
 **KTP Stack:**
-- [KTP-ReHLDS](https://github.com/afraznein/KTPReHLDS) - Implements `pfnClientCvarChanged` in the engine
+- [KTP-ReHLDS](https://github.com/afraznein/KTP-ReHLDS) - Implements `pfnClientCvarChanged` in the engine
 - [KTPAMXX](https://github.com/afraznein/KTPAMXX) - Receives callbacks, fires `client_cvar_changed` forward
-- [KTPCvarChecker](https://github.com/afraznein/KTPCvarChecker) - Real-time cvar enforcement plugin
+- [KTPCvarChecker](https://github.com/afraznein/KTPCvarChecker) - Cvar enforcement plugin
 
 **Upstream:**
 - [Half-Life 1 SDK](https://github.com/ValveSoftware/halflife) - Original Valve SDK
